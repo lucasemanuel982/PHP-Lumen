@@ -76,14 +76,23 @@ MONGODB_PASSWORD=sua-senha-mongodb-aqui
 REDIS_PASSWORD=sua-senha-redis-aqui
 ```
 
-### 3. Execute com Docker Compose
+### 3. Build e Execução
 
-#### Produção (Recomendado)
+#### Build das Imagens
+
+##### Build da Aplicação
+```bash
+# Build completo para produção
+docker-compose -f docker-compose.prod.yml build
+
+#### Execução
+
+##### Produção (Recomendado)
 ```bash
 docker-compose -f docker-compose.prod.yml up -d
 ```
 
-#### Desenvolvimento
+##### Desenvolvimento
 ```bash
 docker-compose up -d
 ```
