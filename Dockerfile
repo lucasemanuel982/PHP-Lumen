@@ -29,6 +29,7 @@ RUN apt-get update && apt-get install -y \
     default-mysql-client \
     curl \
     netcat-openbsd \
+    dos2unix \
     && rm -rf /var/lib/apt/lists/*
 
 # Instala extensões PHP necessárias
@@ -105,7 +106,7 @@ RUN echo "opcache.enable=1" >> /usr/local/etc/php/conf.d/docker-php-opcache.ini 
 
 # Copiar script de inicialização
 COPY docker/init-app.sh /usr/local/bin/init-app.sh
-RUN chmod +x /usr/local/bin/init-app.sh
+RUN dos2unix /usr/local/bin/init-app.sh && chmod +x /usr/local/bin/init-app.sh
 
 # Expõe porta 80 (Apache)
 EXPOSE 80
